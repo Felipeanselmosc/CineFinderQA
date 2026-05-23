@@ -1,0 +1,178 @@
+﻿{
+  "info": {
+    "_postman_id": "cinefinder-2024",
+    "name": "Cine Finder - API Tests",
+    "description": "Testes automatizados para validação dos endpoints TMDB - Challenge Oracle 2TDS Sprint 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TA-01: Buscar Filmes Populares",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Array results não vazio', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.results.length).to.be.greaterThan(0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/popular?api_key={{TMDB_API_KEY}}",
+          "protocol": "https",
+          "host": ["api", "themoviedb", "org"],
+          "path": ["3", "movie", "popular"],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "{{TMDB_API_KEY}}"
+            }
+          ]
+        },
+        "description": "GET /movie/popular - Retorna lista de filmes mais populares"
+      }
+    },
+    {
+      "name": "TA-02: Buscar Série (Breaking Bad)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Breaking Bad encontrado', function () {",
+              "    var jsonData = pm.response.json();",
+              "    var found = jsonData.results.some(tv => tv.name && tv.name.toLowerCase().includes('breaking bad'));",
+              "    pm.expect(found).to.be.true;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://api.themoviedb.org/3/search/tv?api_key={{TMDB_API_KEY}}&query=Breaking+Bad",
+          "protocol": "https",
+          "host": ["api", "themoviedb", "org"],
+          "path": ["3", "search", "tv"],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "{{TMDB_API_KEY}}"
+            },
+            {
+              "key": "query",
+              "value": "Breaking+Bad"
+            }
+          ]
+        },
+        "description": "GET /search/tv - Busca série pelo título"
+      }
+    },
+    {
+      "name": "TA-03: Buscar Título Inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Array results vazio', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.results.length).to.equal(0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://api.themoviedb.org/3/search/movie?api_key={{TMDB_API_KEY}}&query=asdasd123123",
+          "protocol": "https",
+          "host": ["api", "themoviedb", "org"],
+          "path": ["3", "search", "movie"],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "{{TMDB_API_KEY}}"
+            },
+            {
+              "key": "query",
+              "value": "asdasd123123"
+            }
+          ]
+        },
+        "description": "GET /search/movie - Busca título inexistente"
+      }
+    },
+    {
+      "name": "TA-04: Detalhes do Filme (Interstellar)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Contém title', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('title');",
+              "});",
+              "pm.test('Contém overview', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('overview');",
+              "});",
+              "pm.test('Contém poster_path', function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('poster_path');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://api.themoviedb.org/3/movie/157336?api_key={{TMDB_API_KEY}}",
+          "protocol": "https",
+          "host": ["api", "themoviedb", "org"],
+          "path": ["3", "movie", "157336"],
+          "query": [
+            {
+              "key": "api_key",
+              "value": "{{TMDB_API_KEY}}"
+            }
+          ]
+        },
+        "description": "GET /movie/{id} - Detalhes completos do filme (Interstellar)"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "TMDB_API_KEY",
+      "value": "SUA_API_KEY_AQUI",
+      "type": "string"
+    }
+  ]
+}

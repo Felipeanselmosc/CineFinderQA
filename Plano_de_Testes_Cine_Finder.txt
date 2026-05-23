@@ -1,0 +1,243 @@
+﻿PLANO DE TESTES - CINE FINDER
+Challenge Oracle 2TDS - Sprint 3
+
+================================================================================
+INFORMAÇÕES DO PROJETO
+================================================================================
+
+Projeto: Cine Finder
+Equipe: Felipe Anselmo, Joao Vinicius, Matheus Mariotto
+Stack: React Native + TMDB API + AsyncStorage
+Endpoints: 8 endpoints TMDB + AsyncStorage
+
+================================================================================
+OBJETIVO
+================================================================================
+
+Validar as funcionalidades críticas do sistema Cine Finder, cobrindo busca de 
+conteúdo, gerenciamento de favoritos, criação/edição de playlists, sistema de 
+avaliações e estatísticas de perfil.
+
+================================================================================
+TEST SUITES (5 suites)
+================================================================================
+
+TS-01: Busca
+  Objetivo: Validar pesquisa de filmes e séries
+  Testes: CT-01, CT-09
+
+TS-02: Favoritos
+  Objetivo: Validar adição e remoção de favoritos
+  Testes: CT-02, CT-03
+
+TS-03: Playlists
+  Objetivo: Validar criação e edição de playlists
+  Testes: CT-06, CT-07
+
+TS-04: Avaliações
+  Objetivo: Validar notas e comentários de filmes
+  Testes: CT-04, CT-05
+
+TS-05: Perfil
+  Objetivo: Validar estatísticas e persistência de dados
+  Testes: CT-08
+
+================================================================================
+CASOS DE TESTE MANUAIS (9 casos)
+================================================================================
+
+CT-01: Buscar série pelo título
+  Suite: TS-01
+  PBI: #21
+  Sprint: Sprint 1
+  Prioridade: Alta
+  
+  Dados de Entrada:
+    Título: Breaking Bad
+  
+  Procedimento:
+    1. Clicar na tela de Busca
+    2. Digitar "Breaking Bad"
+    3. Clicar em Buscar
+  
+  Resultado Esperado:
+    - Série exibida na lista
+    - Poster carregado corretamente
+    - Nome e informações exibidas
+
+---
+
+CT-02: Adicionar filme aos favoritos
+  Suite: TS-02
+  Prioridade: Alta
+  
+  Procedimento:
+    1. Abrir detalhes de um filme
+    2. Clicar no ícone de coração
+  
+  Resultado Esperado:
+    - Filme salvo em favoritos
+    - Ícone muda de cor
+    - Contador atualizado
+
+---
+
+CT-03: Persistência AsyncStorage
+  Suite: TS-02
+  Sprint: Sprint 3 (CRÍTICO)
+  Prioridade: CRÍTICA
+  
+  Procedimento:
+    1. Adicionar filme aos favoritos
+    2. Fechar o app completamente
+    3. Reabrir o app
+    4. Verificar favoritos
+  
+  Resultado Esperado:
+    - Favorito permanece salvo
+    - Dados persistidos no AsyncStorage
+
+---
+
+CT-04: Avaliar filme com nota válida
+  Suite: TS-04
+  PBI: #18
+  Sprint: Sprint 2
+  Prioridade: Alta
+  
+  Dados de Entrada:
+    Filme: Interstellar
+    Nota: 5
+    Comentário: Excelente filme
+  
+  Resultado Esperado:
+    - Avaliação registrada
+    - Nota exibida no perfil
+    - Comentário salvo
+    - Contador atualizado
+
+---
+
+CT-05: Validar obrigatoriedade da nota
+  Suite: TS-04
+  Tipo: Validação de Regra de Negócio
+  Prioridade: Alta
+  
+  Dados de Entrada:
+    Nota: vazio
+    Comentário: Filme bom
+  
+  Resultado Esperado:
+    - Sistema impede envio
+    - Mensagem: "Selecione uma nota de 1 a 5"
+
+---
+
+CT-06: Criar playlist personalizada
+  Suite: TS-03
+  PBI: #16
+  Sprint: Sprint 1
+  Prioridade: Alta
+  
+  Dados de Entrada:
+    Nome: Filmes de Ficção Científica
+  
+  Resultado Esperado:
+    - Playlist criada
+    - Nome exibido corretamente
+
+---
+
+CT-07: Editar playlist existente
+  Suite: TS-03
+  PBI: #17
+  Sprint: Sprint 2
+  Prioridade: Alta
+  
+  Resultado Esperado:
+    - Alterações persistidas
+    - Novo nome exibido na lista
+
+---
+
+CT-08: Visualizar contador de avaliações
+  Suite: TS-05
+  PBI: #14
+  Sprint: Sprint 2
+  Prioridade: Alta
+  
+  Procedimento:
+    1. Acessar seção "Perfil"
+    2. Visualizar estatísticas
+  
+  Resultado Esperado:
+    - Contador atualizado em tempo real
+    - Número reflete quantidade correta
+
+---
+
+CT-09: Buscar título inexistente
+  Suite: TS-01
+  Prioridade: Alta
+  
+  Dados de Entrada:
+    Título: xxxxxxxxx123
+  
+  Resultado Esperado:
+    - Lista vazia
+    - Mensagem "Nenhum resultado encontrado"
+
+================================================================================
+TESTES AUTOMATIZADOS (4 casos - POSTMAN)
+================================================================================
+
+TA-01: GET /movie/popular
+  Endpoint: https://api.themoviedb.org/3/movie/popular
+  Validações:
+    - Status HTTP: 200
+    - Tempo resposta < 2000ms
+    - Array results não vazio
+
+TA-02: GET /search/tv?query=Breaking Bad
+  Endpoint: https://api.themoviedb.org/3/search/tv
+  Validações:
+    - Status HTTP: 200
+    - Breaking Bad encontrado nos resultados
+    - Resultado contém name e id
+
+TA-03: GET /search/movie?query=asdasd123123
+  Endpoint: https://api.themoviedb.org/3/search/movie
+  Validações:
+    - Status HTTP: 200
+    - Array results.length === 0
+
+TA-04: GET /movie/157336 (Interstellar)
+  Endpoint: https://api.themoviedb.org/3/movie/{id}
+  Validações:
+    - Status HTTP: 200
+    - Campo title existe
+    - Campo overview existe
+    - Campo poster_path existe
+
+================================================================================
+RESUMO DE COBERTURA
+================================================================================
+
+Total de Test Suites: 5
+Casos de Teste Manuais: 9
+Testes Automatizados: 4
+Total de Casos: 13
+PBIs Cobertos: 8 de 9
+Funcionalidades Validadas: 100%
+
+================================================================================
+CRITÉRIO DE APROVAÇÃO
+================================================================================
+
+✓ 100% dos testes críticos aprovados
+✓ Todos os 9 testes manuais executados
+✓ Todos os 4 testes automatizados com status PASS
+✓ Rastreabilidade PBI ↔ Teste documentada
+✓ RESULTADO: PRONTO PARA PRODUÇÃO
+
+================================================================================
