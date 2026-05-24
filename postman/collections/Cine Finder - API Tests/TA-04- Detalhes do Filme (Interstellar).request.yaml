@@ -1,0 +1,27 @@
+$kind: http-request
+name: "TA-04: Detalhes do Filme (Interstellar)"
+description: GET /movie/{id} - Detalhes completos do filme (Interstellar)
+url: https://api.themoviedb.org/3/movie/157336?api_key=b11324c3aa81bb5852ed9cf823c47ac6
+method: GET
+queryParams:
+  api_key: b11324c3aa81bb5852ed9cf823c47ac6
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status HTTP 200', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('Contém title', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('title');
+      });
+      pm.test('Contém overview', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('overview');
+      });
+      pm.test('Contém poster_path', function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('poster_path');
+      });
+    language: text/javascript
+order: 4000

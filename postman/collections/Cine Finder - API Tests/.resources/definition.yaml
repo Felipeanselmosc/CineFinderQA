@@ -1,0 +1,4 @@
+$kind: collection
+description: Testes automatizados para validação dos endpoints TMDB - Challenge Oracle 2TDS Sprint 3
+variables:
+  TMDB_API_KEY: SUA_API_KEY_AQUI

@@ -1,6 +1,6 @@
 ﻿# 🎬 Cine Finder - QA Testing Suite
 
-**Challenge Oracle 2TDS - Sprint 3**
+**Challenge Oracle 2TDS - Sprint 4**
 
 Plano de testes completo para validação do aplicativo Cine Finder.
 
@@ -32,6 +32,6 @@ Plano de testes completo para validação do aplicativo Cine Finder.
 
 ## Links
 - Azure Boards: https://dev.azure.com/GSQA/Cine%20Finder
-- GitHub: https://github.com/seu-usuario/cine-finder-qa
+- GitHub: https://github.com/Felipeanselmosc/CineFinderQA
 
 Equipe: Felipe Anselmo, Joao Vinicius, Matheus Mariotto

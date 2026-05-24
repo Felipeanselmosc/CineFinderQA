@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: 97c9ef07-055f-4dc0-80cd-5cc514f9254d
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ..\postman\collections\Cine Finder - API Tests: e27beff3-bf15-4649-962c-7a7e4fca4906
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

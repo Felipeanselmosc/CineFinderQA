@@ -1,0 +1,21 @@
+$kind: http-request
+name: "TA-02: Buscar Série (Breaking Bad)"
+description: GET /search/tv - Busca série pelo título
+url: https://api.themoviedb.org/3/search/tv?api_key=b11324c3aa81bb5852ed9cf823c47ac6&query=Breaking+Bad
+method: GET
+queryParams:
+  api_key: b11324c3aa81bb5852ed9cf823c47ac6
+  query: Breaking+Bad
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status HTTP 200', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('Breaking Bad encontrado', function () {
+          var jsonData = pm.response.json();
+          var found = jsonData.results.some(tv => tv.name && tv.name.toLowerCase().includes('breaking bad'));
+          pm.expect(found).to.be.true;
+      });
+    language: text/javascript
+order: 2000

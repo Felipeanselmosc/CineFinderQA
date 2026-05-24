@@ -1,0 +1,4 @@
+name: Cine Finder
+values:
+  - key: TMDB_API_KEY
+    value: ''
